@@ -56,7 +56,6 @@ namespace AG_EngineV2 {
             throw std::runtime_error("failed to create depth image!");
         }
 
-        // 2. Allocate and bind memory
         vk::MemoryRequirements memRequirements = device.getImageMemoryRequirements(image);
         vk::MemoryAllocateInfo allocInfo{};
         allocInfo.allocationSize = memRequirements.size;
