@@ -74,6 +74,14 @@ target_include_directories(VulkanProjectV2
         "C:/Program Files/Assimp/include"
 )
 
+set(VulkanProjectV2_INCLUDE_DIRS
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/lib/glfw/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/lib
+        ${CMAKE_CURRENT_SOURCE_DIR}/lib/glm/glm
+        "C:/Program Files/Assimp/include"
+)
+
 target_link_libraries(VulkanProjectV2
         PUBLIC
         Vulkan::Vulkan

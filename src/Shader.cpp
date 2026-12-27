@@ -2,7 +2,7 @@
 
 using namespace AG_EngineV2;
 
-Shader::Shader(vk::Device device, void *code, uint32_t size, std::vector<vk::DescriptorSetLayout> descriptorSetLayouts, vk::ShaderStageFlagBits currentStage, vk::ShaderStageFlagBits nextStage, vk::detail::DispatchLoaderDynamic dldi)
+Shader::Shader(vk::Device device, void *code, size_t size, std::vector<vk::DescriptorSetLayout> descriptorSetLayouts, vk::ShaderStageFlagBits currentStage, vk::ShaderStageFlagBits nextStage, vk::detail::DispatchLoaderDynamic dldi)
     :dldi(dldi)
 {
     vk::ShaderCreateInfoEXT shaderCreateInfo{};

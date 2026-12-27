@@ -3,8 +3,6 @@
 #include "Texture.hpp"
 #include "UniformBuffer.hpp"
 
-using namespace AG_EngineV2::Core;
-using namespace AG_EngineV2;
 
 namespace AG_EngineV2 {
     struct UBO {

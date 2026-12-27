@@ -6,7 +6,7 @@ namespace AG_EngineV2 {
         vk::detail::DispatchLoaderDynamic dldi{};
     public:
         Shader() = default;
-        Shader(vk::Device device, void *code, uint32_t size, std::vector<vk::DescriptorSetLayout> descriptorSetLayouts, vk::ShaderStageFlagBits currentStage, vk::ShaderStageFlagBits nextStage, vk::detail::DispatchLoaderDynamic dldi);
+        Shader(vk::Device device, void *code, size_t size, std::vector<vk::DescriptorSetLayout> descriptorSetLayouts, vk::ShaderStageFlagBits currentStage, vk::ShaderStageFlagBits nextStage, vk::detail::DispatchLoaderDynamic dldi);
         void destroy(vk::Device device);
         vk::ShaderEXT shader{};
     };
