@@ -147,12 +147,12 @@ void Application::startFrame() {
 void Application::bindPipeline(bool textures) {
     if (textures){
         graphicsPipeline.createDefaultPipeline(commandBuffer[currentFrame].commandBuffer[0],logger.dldi,
-       shaderStages,textureShaders,window.width, window.height, depthBuffer.depthAttachmentInfo);
+       shaderStages,textureShaders,window.width, window.height);
         bindlessTextures.bind(commandBuffer[currentFrame].commandBuffer[0],pipelineLayout);
     }
     else {
         graphicsPipeline.createDefaultPipeline(commandBuffer[currentFrame].commandBuffer[0],logger.dldi,
-      shaderStages,nonTextureShaders,window.width, window.height, depthBuffer.depthAttachmentInfo);
+      shaderStages,nonTextureShaders,window.width, window.height);
     }
 }
 

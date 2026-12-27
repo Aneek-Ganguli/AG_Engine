@@ -109,11 +109,14 @@ void Window::createInstance() {
     }
 }
 
-void Window::createGLFWwindow(int _width, int _height, const char* title, bool fullscreen) {
+void Window::createGLFWwindow(int _width, int _height, const char* title, int windowNum, bool fullscreen) {
     if (!glfwInit()) {
         std::cerr << "Failed to initialize GLFW!" << std::endl;
     }
-    GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+    // GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+    int count = 0;
+    GLFWmonitor** monitors = glfwGetMonitors(&count);
+    GLFWmonitor* monitor = monitors[windowNum];
     const GLFWvidmode* mode = glfwGetVideoMode(monitor);
 
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
@@ -125,13 +128,13 @@ void Window::createGLFWwindow(int _width, int _height, const char* title, bool f
     if (fullscreen) {
         glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
         // glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
-        window = glfwCreateWindow(mode->width, mode->height, title, NULL, NULL);
+        window = glfwCreateWindow(mode->width, mode->height, title, monitor, NULL);
         width = mode->width;
         height = mode->height;
         glfwSetWindowPos(window, 0, 0);
     }
     else if (!fullscreen) {
-        window = glfwCreateWindow(width, _height, title, NULL, NULL);
+        window = glfwCreateWindow(width, _height, title, monitor, NULL);
     }
 
     if (!window) {
@@ -140,11 +143,11 @@ void Window::createGLFWwindow(int _width, int _height, const char* title, bool f
 }
 
 
-Window::Window(int p_width, int p_height, const char* title, bool fullscreen)  {
+Window::Window(int p_width, int p_height, const char* title, int p_window,bool fullscreen)  {
 
     width = p_width;
     height = p_height;
-    createGLFWwindow(p_width,p_height,title, fullscreen);
+    createGLFWwindow(p_width ,p_height , title, p_window, fullscreen);
 
     extensionInitialization();
     layerInitialization();
