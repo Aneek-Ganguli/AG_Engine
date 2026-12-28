@@ -15,7 +15,7 @@ namespace AG_EngineV2 {
             Window()=default;
             void cleanUp();
             bool isWindowOpen(){return !glfwWindowShouldClose(window);};
-            void pollEvents(){glfwPollEvents();};
+            void pollEvents();
             vk::Instance getInstance(){return instance;};
             GLFWwindow* window;
             int width,height;

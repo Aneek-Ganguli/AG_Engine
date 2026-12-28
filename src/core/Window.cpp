@@ -124,6 +124,7 @@ void Window::createGLFWwindow(int _width, int _height, const char* title, int wi
     glfwWindowHint(GLFW_GREEN_BITS, mode->greenBits);
     glfwWindowHint(GLFW_BLUE_BITS, mode->blueBits);
     glfwWindowHint(GLFW_REFRESH_RATE, mode->refreshRate);
+    glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 
     if (fullscreen) {
         glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
@@ -164,4 +165,14 @@ void Window::cleanUp() {
     instance.destroy();
     glfwDestroyWindow(window);
     glfwTerminate();
+}
+
+void Window::pollEvents() {
+    glfwPollEvents();
+    int width = 0, height = 0;
+    glfwGetFramebufferSize(window, &width, &height);
+    while (width == 0 || height == 0) {
+        glfwGetFramebufferSize(window, &width, &height);
+        glfwWaitEvents(); // Block until the window is restored
+    }
 }
