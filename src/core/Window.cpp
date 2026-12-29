@@ -124,7 +124,7 @@ void Window::createGLFWwindow(int _width, int _height, const char* title, int wi
     glfwWindowHint(GLFW_GREEN_BITS, mode->greenBits);
     glfwWindowHint(GLFW_BLUE_BITS, mode->blueBits);
     glfwWindowHint(GLFW_REFRESH_RATE, mode->refreshRate);
-    glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
+    // glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 
     if (fullscreen) {
         glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
@@ -135,7 +135,7 @@ void Window::createGLFWwindow(int _width, int _height, const char* title, int wi
         glfwSetWindowPos(window, 0, 0);
     }
     else if (!fullscreen) {
-        window = glfwCreateWindow(width, _height, title, monitor, NULL);
+        window = glfwCreateWindow(width, _height, title, NULL, NULL);
     }
 
     if (!window) {
