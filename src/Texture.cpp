@@ -317,7 +317,10 @@ void Texture::createImageTexture(vk::Device device, Core::Queue* queue, vk::Phys
 }
 
 void Texture::destroy(vk::Device device) {
-    device.freeMemory(textureImageMemory);
+    if (textureImageMemory != VK_NULL_HANDLE) {
+        device.freeMemory(textureImageMemory);
+        textureImageMemory = VK_NULL_HANDLE;
+    }
     stagingBuffer.destroy(device);
     device.destroyImageView(view);
     device.destroySampler(sampler);
